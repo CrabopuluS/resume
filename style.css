@@ -1,0 +1,233 @@
+:root {
+  --accent: #16588e;
+  --accent-soft: #eef3f9;
+  --ink: #1c2733;
+  --muted: #5a6b7b;
+  --rule: #dfe6ee;
+  --bg: #eef1f5;
+}
+
+* { box-sizing: border-box; }
+
+html, body { margin: 0; padding: 0; }
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+  line-height: 1.45;
+}
+
+/* ---------- Toolbar ---------- */
+
+.toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  background: #10151c;
+  color: #dfe6ee;
+  box-shadow: 0 1px 6px rgba(0, 0, 0, .35);
+}
+
+.tb-group { display: flex; align-items: center; gap: 6px; }
+.tb-spacer { flex: 1; }
+
+.tb-btn, .tb-select {
+  background: #1d2633;
+  color: #dfe6ee;
+  border: 1px solid #2c3a4d;
+  border-radius: 6px;
+  padding: 6px 11px;
+  font-size: 12.5px;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.tb-btn:hover, .tb-select:hover { background: #263346; }
+.tb-btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+.tb-btn.primary:hover { background: #1d6bab; }
+
+.seg-group .seg { border-radius: 0; }
+.seg-group .seg:first-child { border-radius: 6px 0 0 6px; }
+.seg-group .seg:last-child { border-radius: 0 6px 6px 0; margin-left: -1px; }
+.tb-btn.seg.on { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 700; }
+
+.tb-select { max-width: 240px; }
+
+/* ---------- Sheet ---------- */
+
+.sheet {
+  max-width: 860px;
+  margin: 28px auto 60px;
+  padding: 52px 60px;
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 2px 18px rgba(28, 39, 51, .12);
+}
+
+/* ---------- Header ---------- */
+
+.name { margin: 0; font-size: 30px; font-weight: 700; letter-spacing: .01em; }
+.title { margin-top: 2px; font-size: 15.5px; font-weight: 600; color: var(--accent); }
+.loc { margin-top: 6px; font-size: 13px; color: var(--muted); }
+
+.contacts { margin-top: 6px; font-size: 13px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 4px 0; align-items: baseline; }
+.contact-wrap:not(:last-of-type)::after { content: "·"; margin: 0 8px; color: var(--rule); }
+.contact { color: var(--accent); text-decoration: none; }
+a.contact:hover { text-decoration: underline; }
+
+/* ---------- Sections ---------- */
+
+.sec { margin-top: 4px; }
+
+.sec-h {
+  margin: 24px 0 10px;
+  padding-bottom: 4px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+  color: var(--accent);
+  border-bottom: 1.5px solid var(--rule);
+}
+
+.summary { margin: 0; font-size: 13.5px; }
+
+/* ---------- Experience ---------- */
+
+.job { margin-bottom: 16px; }
+
+.job-head { display: flex; justify-content: space-between; gap: 16px; align-items: baseline; }
+.role { font-size: 14.5px; font-weight: 700; }
+.company { font-size: 13.5px; color: var(--accent); font-weight: 600; }
+.job-side { text-align: right; flex-shrink: 0; }
+.period { font-size: 13px; color: var(--muted); white-space: nowrap; }
+
+.bullets, .ach-list { margin: 6px 0 0; padding-left: 18px; }
+.bullets li, .ach-list li { margin: 3px 0; font-size: 13.5px; }
+
+.ach {
+  margin-top: 8px;
+  padding: 7px 12px 8px;
+  background: var(--accent-soft);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 6px 6px 0;
+}
+.ach-h { font-size: 12.5px; font-weight: 700; }
+.ach-list { margin-top: 2px; }
+
+/* ---------- Education ---------- */
+
+.edu { display: flex; justify-content: space-between; gap: 16px; margin-bottom: 8px; align-items: baseline; }
+.edu .degree { font-size: 13.5px; font-weight: 600; }
+.edu .school { font-size: 13px; color: var(--muted); }
+.edu .year { font-size: 13px; color: var(--muted); white-space: nowrap; }
+
+/* ---------- Skills ---------- */
+
+.sk-row { margin-bottom: 7px; font-size: 13.5px; }
+.sk-name { font-weight: 700; margin-right: 8px; }
+.sk-items { display: inline; }
+.chip {
+  display: inline-block;
+  background: var(--accent-soft);
+  border-radius: 4px;
+  padding: 1px 8px;
+  margin: 2px 3px 2px 0;
+  font-size: 12.5px;
+}
+
+/* ---------- Languages ---------- */
+
+.lang-row { font-size: 13.5px; margin-bottom: 4px; }
+.lang-name { font-weight: 600; }
+
+/* ---------- Edit mode ---------- */
+
+.editing [contenteditable] {
+  outline: 1px dashed #b9c8da;
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+.editing [contenteditable]:focus {
+  outline: 1.5px solid var(--accent);
+  background: #fbfdff;
+}
+
+.ectl { font-family: inherit; cursor: pointer; }
+.ectl.x, .ectl.x-block {
+  border: none;
+  background: none;
+  color: #c0392b;
+  font-size: 13px;
+  padding: 0 4px;
+  vertical-align: baseline;
+}
+.ectl.x:hover, .ectl.x-block:hover { color: #e74c3c; }
+.ectl.x-block { font-size: 12px; }
+.ectl.add {
+  display: inline-block;
+  margin: 4px 0 2px;
+  padding: 2px 9px;
+  font-size: 12px;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border: 1px dashed #b9c8da;
+  border-radius: 4px;
+}
+.ectl.add:hover { border-color: var(--accent); }
+
+/* ---------- Mobile ---------- */
+
+@media (max-width: 640px) {
+  .sheet { margin: 0; padding: 26px 20px; border-radius: 0; }
+  .job-head, .edu { flex-direction: column; gap: 1px; }
+  .job-side { text-align: left; }
+}
+
+/* ---------- Print (PDF export) ---------- */
+
+@page { size: A4; margin: 12mm 15mm; }
+
+@media print {
+  .toolbar, .ectl { display: none !important; }
+
+  body { background: #fff; }
+
+  .sheet {
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  body { font-size: 10pt; }
+  .name { font-size: 19pt; }
+  .title { font-size: 11.5pt; }
+  .loc, .contacts { font-size: 9.5pt; }
+  .sec-h { font-size: 8.5pt; margin: 12pt 0 6pt; }
+  .summary, .bullets li, .ach-list li, .sk-row, .lang-row, .edu .degree { font-size: 10pt; }
+  .role { font-size: 11pt; }
+  .company { font-size: 10.5pt; }
+  .period, .edu .school, .edu .year { font-size: 9.5pt; }
+  .ach-h { font-size: 9.5pt; }
+
+  .contact { color: var(--accent); }
+
+  .chip { background: none; padding: 0; margin: 0; font-size: 10pt; }
+  .chip:not(:last-of-type)::after { content: ", "; }
+
+  .ach { background: none; padding: 2pt 0 0 10pt; border-radius: 0; }
+
+  .sec-h, .job-head { break-after: avoid; }
+  .bullets li, .ach-list li, .edu { break-inside: avoid; }
+  .ach { break-inside: avoid; }
+
+  [contenteditable] { outline: none !important; }
+}

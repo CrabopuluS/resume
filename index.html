@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ruslan Mirvelov — Data Analyst / BI Engineer</title>
+<meta name="description" content="Resume of Ruslan Mirvelov — Data Analyst / BI Engineer. Editable in the browser, exports an ATS-friendly PDF.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav class="toolbar">
+  <div class="tb-group seg-group">
+    <button id="btn-lang-en" class="tb-btn seg">EN</button><button id="btn-lang-ru" class="tb-btn seg">RU</button>
+  </div>
+  <div class="tb-group">
+    <select id="variant-select" class="tb-select" title="Resume variant"></select>
+    <button id="btn-dup" class="tb-btn" title="Duplicate this variant">Duplicate</button>
+    <button id="btn-del" class="tb-btn" title="Delete this variant">✕</button>
+    <button id="btn-reset" class="tb-btn" title="Reset this variant to the shipped default">↺</button>
+  </div>
+  <div class="tb-spacer"></div>
+  <div class="tb-group">
+    <button id="btn-edit" class="tb-btn">✎ Edit</button>
+    <button id="btn-pdf" class="tb-btn primary">⬇ PDF</button>
+    <button id="btn-export" class="tb-btn" title="Export all variants as JSON">Export</button>
+    <button id="btn-import" class="tb-btn" title="Import previously exported JSON">Import</button>
+    <input type="file" id="file-import" accept="application/json,.json" hidden>
+    <button id="btn-datajs" class="tb-btn" title="Download data.js — replace the repo file to update the published site">data.js</button>
+  </div>
+</nav>
+<main class="sheet" id="resume"></main>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
